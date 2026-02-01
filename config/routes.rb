@@ -1,6 +1,19 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  namespace :api do
+    namespace :v1 do
+      resources :basic_pages, only: [] do
+        collection do
+          get "home"
+          get "about"
+        end
+      end
+
+      resources :inquiries, only: [:create]
+    end
+  end
+
   devise_for :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

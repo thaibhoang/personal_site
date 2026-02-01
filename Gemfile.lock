@@ -85,6 +85,7 @@ GEM
     bcrypt (3.1.21)
     benchmark (0.5.0)
     bigdecimal (4.0.1)
+    blueprinter (1.2.1)
     bootsnap (1.21.1)
       msgpack (~> 1.2)
     builder (3.3.0)
@@ -290,6 +291,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  blueprinter (~> 1.2)
   bootsnap
   debug
   devise (~> 5.0)
