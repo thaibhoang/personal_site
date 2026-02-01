@@ -33,4 +33,23 @@ unless user.profile.present?
     )
   end
   profile.save
+
+  SOCIALLINKS = [
+    { link: 'https://www.facebook.com/hoangthaicvn', filename: 'facebook.png' },
+    { link: 'https://github.com/thaibhoang', filename: 'github.png' },
+    { link: 'https://www.linkedin.com/in/th%C3%A1i-b%C3%B9i-ho%C3%A0ng-168bb9252/', filename: 'linkedin.png' }
+  ]
+
+  SOCIALLINKS.each do |sl|
+    social_link = profile.social_links.create(
+      link: sl[:link]
+    )
+
+    social_link.image.attach(
+      io: File.open(Rails.root.join('public', sl[:filename])),
+      filename: 'facebook.png',
+      content_type: 'image/png'
+    )
+    social_link.save
+  end
 end
