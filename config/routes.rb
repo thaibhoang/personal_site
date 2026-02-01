@@ -5,8 +5,8 @@ Rails.application.routes.draw do
     namespace :v1 do
       resources :basic_pages, only: [] do
         collection do
-          get "home"
-          get "about"
+          get 'home'
+          get 'about'
         end
       end
 

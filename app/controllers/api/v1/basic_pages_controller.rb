@@ -1,16 +1,21 @@
-class Api::V1::BasicPagesController < ApplicationController
-  def home
-    user = User.find_by(email: "hoangthai.ftu53@gmail.com")
+# frozen_string_literal: true
 
-    render_success(UserBlueprint.render_as_hash(user, view: :profile))
-  end
+module Api
+  module V1
+    class BasicPagesController < ApplicationController
+      def home
+        user = User.find_by(email: 'hoangthai.ftu53@gmail.com')
 
-  def contact
-  end
+        render_success(UserBlueprint.render_as_hash(user, view: :profile))
+      end
 
-  def about
-    user = User.find_by(email: "hoangthai.ftu53@gmail.com")
+      def contact; end
 
-    render_success(UserBlueprint.render_as_hash(user, view: :profile))
+      def about
+        user = User.find_by(email: 'hoangthai.ftu53@gmail.com')
+
+        render_success(UserBlueprint.render_as_hash(user, view: :profile))
+      end
+    end
   end
 end

@@ -55,4 +55,4 @@ gem 'rubocop-rails', '~> 2.34'
 
 gem 'pry', '~> 0.16.0'
 
-gem "blueprinter", "~> 1.2"
+gem 'blueprinter', '~> 1.2'
