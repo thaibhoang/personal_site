@@ -1,6 +1,6 @@
-class CreateBlogs < ActiveRecord::Migration[7.1]
+class CreateProjects < ActiveRecord::Migration[7.1]
   def change
-    create_table :blogs do |t|
+    create_table :projects do |t|
       t.string :title
       t.text :description
       t.string :reference_link
