@@ -101,4 +101,46 @@ if user.projects.count < 2
   end
 end
 
+BLOG_DATA = [
+  {
+    tittle: "Our Magical 4-Day Escape to Phu Quoc: Adventure, Wildlife, and Sunset Romance",
+    description: "Phu Quoc, Vietnam's stunning 'Pearl Island,' was the perfect getaway for us—a quick 4-day, 3-night trip filled with thrills, nature, and cozy moments together.",
+    travel_date: DateTime.parse("2025-12-27 20:30:00"),
+    passages: [
+      {content: "Days 1-2: North Island Adventures"},
+      {content: "We kicked off with pure excitement in the north. The first two days were all about VinWonders Phu Quoc, the massive theme park packed with adrenaline-pumping rides, a huge water park, colorful shows, and themed zones that kept us laughing and screaming all day. Right next door, Vinpearl Safari was a highlight—driving through open enclosures to see giraffes, lions, and elephants up close felt like a real safari adventure. We even spotted some cheeky monkeys stealing snacks!"},
+      {content: "One afternoon, we headed to Mũi Hàm Rồng (Hàm Rồng Cape) for a scenic coastal walk with dramatic rock formations and ocean views—such a peaceful contrast to the theme park energy."},
+      {content: "Days 3-4: Southern Vibes and Beach Bliss"},
+      {content: "We also hit Bãi Khem (Khem Beach), one of the island's most beautiful spots—crystal-clear turquoise water, soft white sand, and fewer crowds made it ideal for relaxing swims and beachside chilling."},
+      {content: "The trip ended on the most unforgettable note: watching a spectacular fireworks show light up the night sky over Sunset Town. Standing on those steps, arms around each other, with bursts of red, blue, and purple exploding above the dreamy architecture... it was the perfect romantic finale to our Phu Quoc adventure."},
+      {content: "Phu Quoc delivered everything—fun, wildlife, stunning beaches, and those heart-fluttering moments. If you're planning a short getaway with your special someone (or just want a mix of adventure and chill), this island won't disappoint. Can't wait to go back!"},
+      {content: "What was your favorite part of Phu Quoc? Drop a comment below! 🌴✨"}
+    ]
+  },
+  {
+    tittle: "Our 3-Day Train Adventure to Quang Binh: A Relaxing Escape (with a Side of Rainy Surprises)",
+    description: "We took a 3-day round-trip from Hanoi to Quang Binh by Reunification Express train. It was our first real overnight train experience, and it delivered that classic Vietnam travel nostalgia—mixed with a bit of back pain!",
+    travel_date: DateTime.parse("2025-05-20 19:00:00"),
+    passages: [
+      {content: "The train from Hanoi to Dong Hoi (about 10-12 hours each way) was an adventure in itself. We booked soft sleeper berths, watched the scenery shift from northern fields to central coastlines, and enjoyed random chats with fellow passengers over instant noodles and hot tea from the cart vendors. Waking up to misty mountains and the sea was magical... but yeah, those train beds aren't the comfiest. We arrived with sore backs and big smiles—totally worth the quirky discomfort for the memories."},
+      {content: "We stayed at Sun Spa Resort & Villas in Bao Ninh, right on the gorgeous Nhat Le Beach. This place was a total oasis: huge 29-hectare grounds with lush gardens, infinity pools blending into the ocean view, private beach access, and that super peaceful, quiet atmosphere we were craving. Our room had a balcony perfect for morning coffee with sea breezes, and the whole resort felt like a serene escape—spa treatments, lazy pool days, and barefoot beach walks when the sun peeked out. It was exactly the chill recharge we needed."},
+      {content: "Food was a big highlight—we dove into Quang Binh's hearty Central Vietnamese specialties. Cháo canh (thick noodle soup with pork, shrimp, and fresh herbs, often served with crispy fried spring rolls) became our go-to comfort meal. We loved bánh lọc (translucent tapioca dumplings stuffed with shrimp and pork, steamed in banana leaves—chewy and savory perfection), and cháo hàu (oyster porridge, warm and gingery with fresh local oysters). Everything felt so authentic and full of flavor—simple ingredients done right. Quang Binh's coastal eats hit different!"},
+      {content: "The only downside? Heavy rain rolled in during our stay. It poured hard, rivers rose quickly, and flooding made the roads impassable to Phong Nha-Ke Bang National Park. We were so excited for the famous caves (Paradise Cave, Phong Nha Cave, etc.), but safety first—access was closed due to high water levels. No biggie though; we leaned into the rainy vibes instead: more resort lounging, cozy indoor time, beach walks between showers, and just enjoying the dramatic stormy skies over the sea."},
+      {content: "Quang Binh reminded us that travel isn't always about ticking boxes—sometimes the best parts are the unexpected downtime, the train stories, the peaceful resort escape, and those soul-warming local bowls of food. Even with the rain washing out our cave plans, it was a memorable, relaxing getaway."},
+      {content: "Next time, we'll time it for drier weather and hit those caves hard! Have you braved the Reunification Express? Or got any Quang Binh food spots we should try on round two? Let me know below! 🚂🌧️🏖️"}
+    ]
+  }
+]
 
+if user.blogs.count < 2
+  BLOG_DATA.each do |blog_data|
+    blog = user.blogs.create(
+      title: blog_data[:tittle],
+      time: blog_data[:travel_date],
+      description: blog_data[:description] 
+    )
+    blog_data[:passages].each do |passage|
+      blog.passages.create(content: passage[:content])
+    end
+  end
+end

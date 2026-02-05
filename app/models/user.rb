@@ -9,4 +9,5 @@ class User < ApplicationRecord
 
   has_one :profile
   has_many :projects, dependent: :destroy
+  has_many :blogs, dependent: :destroy
 end
